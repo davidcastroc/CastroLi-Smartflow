@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_smartflow_phase_user,smartflow.phase user,model_smartflow_phase,smartflow_pm.group_smartflow_user,1,0,0,0
+access_smartflow_phase_manager,smartflow.phase manager,model_smartflow_phase,smartflow_pm.group_smartflow_manager,1,1,1,1
+access_smartflow_weekly_report_user,smartflow.weekly.report user,model_smartflow_weekly_report,smartflow_pm.group_smartflow_user,1,1,1,0
+access_smartflow_weekly_report_manager,smartflow.weekly.report manager,model_smartflow_weekly_report,smartflow_pm.group_smartflow_manager,1,1,1,1
+access_smartflow_pending_user,smartflow.pending user,model_smartflow_pending,smartflow_pm.group_smartflow_user,1,1,1,0
+access_smartflow_pending_manager,smartflow.pending manager,model_smartflow_pending,smartflow_pm.group_smartflow_manager,1,1,1,1
+access_smartflow_backlog_user,smartflow.backlog user,model_smartflow_backlog,smartflow_pm.group_smartflow_user,1,1,1,0
+access_smartflow_backlog_manager,smartflow.backlog manager,model_smartflow_backlog,smartflow_pm.group_smartflow_manager,1,1,1,1
+access_smartflow_risk_user,smartflow.risk user,model_smartflow_risk,smartflow_pm.group_smartflow_user,1,1,1,0
+access_smartflow_risk_manager,smartflow.risk manager,model_smartflow_risk,smartflow_pm.group_smartflow_manager,1,1,1,1
+access_smartflow_meeting_user,smartflow.meeting user,model_smartflow_meeting,smartflow_pm.group_smartflow_user,1,1,1,0
+access_smartflow_meeting_manager,smartflow.meeting manager,model_smartflow_meeting,smartflow_pm.group_smartflow_manager,1,1,1,1

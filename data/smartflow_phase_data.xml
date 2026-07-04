@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="phase_start" model="smartflow.phase"><field name="name">Inicio</field><field name="sequence">10</field><field name="objective">Establecer una base clara y formal para el proyecto, incluyendo propósito, alcance preliminar, actores clave, riesgos iniciales y compromisos de trabajo.</field></record>
+    <record id="phase_planning" model="smartflow.phase"><field name="name">Planificación</field><field name="sequence">20</field><field name="objective">Definir el plan maestro de implementación, backlog, cronograma, gestión de riesgos, comunicación y capacitación.</field></record>
+    <record id="phase_execution" model="smartflow.phase"><field name="name">Ejecución</field><field name="sequence">30</field><field name="objective">Configurar, parametrizar, personalizar e implementar los módulos seleccionados con entregas incrementales.</field></record>
+    <record id="phase_monitoring" model="smartflow.phase"><field name="name">Monitoreo y Control</field><field name="sequence">40</field><field name="objective">Verificar avances, resolver desviaciones, mantener informado al cliente, controlar la calidad de entregables y ajustar el plan cuando sea necesario.</field></record>
+    <record id="phase_closing" model="smartflow.phase"><field name="name">Cierre</field><field name="sequence">50</field><field name="objective">Validar entrega final, formalizar cierre del proyecto, recoger lecciones aprendidas y activar soporte post-implementación.</field></record>
+</odoo>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_smartflow_root" name="SmartFlow PM" sequence="35" groups="smartflow_pm.group_smartflow_user"/>
+    <menuitem id="menu_smartflow_projects" name="Proyectos" parent="menu_smartflow_root" action="project.open_view_project_all" sequence="10"/>
+    <menuitem id="menu_smartflow_reports" name="Reportes semanales" parent="menu_smartflow_root" action="action_smartflow_weekly_report" sequence="20"/>
+    <menuitem id="menu_smartflow_pending" name="Pendientes" parent="menu_smartflow_root" action="action_smartflow_pending" sequence="30"/>
+    <menuitem id="menu_smartflow_backlog" name="Backlog" parent="menu_smartflow_root" action="action_smartflow_backlog" sequence="40"/>
+    <menuitem id="menu_smartflow_risks" name="Riesgos" parent="menu_smartflow_root" action="action_smartflow_risk" sequence="50"/>
+    <menuitem id="menu_smartflow_meetings" name="Reuniones / Actas" parent="menu_smartflow_root" action="action_smartflow_meeting" sequence="60"/>
+</odoo>

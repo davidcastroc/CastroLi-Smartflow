@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_smartflow_weekly_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: Arial, sans-serif; font-size: 12px;">
+                        <div style="border-bottom:1px solid #222; padding-bottom:8px; margin-bottom:18px;">
+                            <div style="float:right; text-align:right;">
+                                <h2 style="margin:0; color:#222;">CASTRO LI</h2>
+                                <div><span t-field="o.week_end"/></div>
+                            </div>
+                            <strong>Transformación operativa, financiera y tecnológica</strong>
+                            <div style="clear:both;"></div>
+                        </div>
+                        <h3 style="margin-bottom:4px;">Fase <span t-field="o.phase_id.name"/></h3>
+                        <p><strong>Objetivo de la fase:</strong> <span t-field="o.phase_objective"/></p>
+                        <h3>📌 Reporte de Avance Semanal - Resumen Ejecutivo</h3>
+                        <table style="width:100%; border-collapse:collapse;" border="1">
+                            <tr style="background:#ff7b7b; color:white;"><th style="padding:6px; width:34%;">Campo</th><th style="padding:6px;">Detalle</th></tr>
+                            <tr><td style="padding:6px;">Cliente</td><td style="padding:6px;"><span t-field="o.partner_id.name"/></td></tr>
+                            <tr><td style="padding:6px;">Semana del reporte</td><td style="padding:6px;"><span t-field="o.week_start"/> - <span t-field="o.week_end"/> <t t-if="o.week_number">(<span t-field="o.week_number"/> semana)</t></td></tr>
+                            <tr><td style="padding:6px;">Responsable</td><td style="padding:6px;"><span t-field="o.responsible_id.name"/></td></tr>
+                            <tr><td style="padding:6px;">Fase actual</td><td style="padding:6px;"><span t-field="o.phase_id.name"/></td></tr>
+                            <tr><td style="padding:6px;">Porcentaje de avance global</td><td style="padding:6px;">Esperado: <strong><span t-esc="('%.0f%%' % (o.expected_progress or 0))"/></strong> &nbsp; Real: <strong><span t-esc="('%.0f%%' % (o.real_progress or 0))"/></strong></td></tr>
+                            <tr><td style="padding:6px;">Avances de esta semana</td><td style="padding:6px;"><span t-field="o.weekly_advances"/></td></tr>
+                            <tr><td style="padding:6px;">Incidencias destacadas</td><td style="padding:6px;"><span t-field="o.highlighted_issues"/></td></tr>
+                            <tr><td style="padding:6px;">Acciones correctivas tomadas</td><td style="padding:6px;"><span t-field="o.corrective_actions"/></td></tr>
+                            <tr><td style="padding:6px;">Próximos pasos</td><td style="padding:6px;"><span t-field="o.next_steps"/></td></tr>
+                            <tr><td style="padding:6px;">Observaciones generales</td><td style="padding:6px;"><span t-field="o.general_observations"/></td></tr>
+                        </table>
+                        <t t-if="o.project_id.smartflow_pending_ids">
+                            <h3 style="margin-top:22px;">Pendientes abiertos</h3>
+                            <table style="width:100%; border-collapse:collapse;" border="1">
+                                <tr style="background:#ff7b7b; color:white;"><th>Descripción</th><th>Responsable</th><th>Fecha</th><th>Estado</th></tr>
+                                <t t-foreach="o.project_id.smartflow_pending_ids.filtered(lambda p: p.state != 'done')" t-as="p">
+                                    <tr>
+                                        <td style="padding:5px;"><span t-field="p.name"/></td>
+                                        <td style="padding:5px;"><span t-esc="p.responsible_user_id.name or p.responsible_partner_id.name or dict(p._fields['owner_type'].selection).get(p.owner_type)"/></td>
+                                        <td style="padding:5px;"><span t-field="p.commitment_date"/></td>
+                                        <td style="padding:5px;"><span t-field="p.state"/></td>
+                                    </tr>
+                                </t>
+                            </table>
+                        </t>
+                        <div style="margin-top:35px; border-top:1px solid #ddd; padding-top:10px; font-size:11px; color:#555;">
+                            www.castrolicr.com | +506 7207-0373 | info@castrolicr.com | Castro Li
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

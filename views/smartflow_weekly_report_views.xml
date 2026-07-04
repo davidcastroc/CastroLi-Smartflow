@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_smartflow_weekly_report_tree" model="ir.ui.view">
+        <field name="name">smartflow.weekly.report.tree</field>
+        <field name="model">smartflow.weekly.report</field>
+        <field name="arch" type="xml">
+            <tree decoration-success="status == 'green'" decoration-warning="status == 'yellow'" decoration-danger="status == 'red'">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="partner_id"/>
+                <field name="week_start"/>
+                <field name="week_end"/>
+                <field name="phase_id"/>
+                <field name="expected_progress" widget="percentage"/>
+                <field name="real_progress" widget="percentage"/>
+                <field name="status" widget="badge"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_smartflow_weekly_report_form" model="ir.ui.view">
+        <field name="name">smartflow.weekly.report.form</field>
+        <field name="model">smartflow.weekly.report</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit_review" type="object" string="Enviar a revisión" class="btn-secondary" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Aprobar" class="btn-primary" invisible="state != 'review'"/>
+                    <button name="action_mark_sent" type="object" string="Marcar enviado" class="btn-primary" invisible="state != 'approved'"/>
+                    <button name="action_reset_draft" type="object" string="Volver a borrador" invisible="state not in ('review','approved')"/>
+                    <button name="action_print_pdf" type="object" string="Descargar PDF" class="btn-primary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,review,approved,sent"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="project_id" required="1"/>
+                            <field name="partner_id"/>
+                            <field name="responsible_id"/>
+                            <field name="phase_id"/>
+                        </group>
+                        <group>
+                            <field name="week_number"/>
+                            <field name="week_start"/>
+                            <field name="week_end"/>
+                            <field name="expected_progress" widget="percentage"/>
+                            <field name="real_progress" widget="percentage"/>
+                            <field name="status" widget="badge" decoration-success="status == 'green'" decoration-warning="status == 'yellow'" decoration-danger="status == 'red'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Resumen Ejecutivo">
+                            <field name="phase_objective" placeholder="Objetivo de la fase..."/>
+                            <field name="weekly_advances" placeholder="Avances de esta semana..."/>
+                            <field name="highlighted_issues" placeholder="Incidencias destacadas..."/>
+                            <field name="corrective_actions" placeholder="Acciones correctivas tomadas..."/>
+                            <field name="next_steps" placeholder="Próximos pasos..."/>
+                            <field name="general_observations" placeholder="Observaciones generales..."/>
+                        </page>
+                        <page string="Pendientes">
+                            <button name="action_create_pending_from_next_steps" type="object" string="Crear pendiente desde próximos pasos" class="btn-secondary"/>
+                            <field name="pending_ids" context="{'default_report_id': id, 'default_project_id': project_id}">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="owner_type"/>
+                                    <field name="commitment_date"/>
+                                    <field name="priority"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Notas rápidas / IA futura">
+                            <field name="quick_notes" placeholder="Pegá notas rápidas. Luego aquí conectamos IA para redactar automáticamente."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_smartflow_weekly_report" model="ir.actions.act_window">
+        <field name="name">Reportes semanales</field>
+        <field name="res_model">smartflow.weekly.report</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_smartflow_user" model="res.groups">
+        <field name="name">SmartFlow Usuario</field>
+        <field name="category_id" ref="base.module_category_services_project"/>
+    </record>
+    <record id="group_smartflow_manager" model="res.groups">
+        <field name="name">SmartFlow Administrador</field>
+        <field name="category_id" ref="base.module_category_services_project"/>
+        <field name="implied_ids" eval="[(4, ref('smartflow_pm.group_smartflow_user'))]"/>
+    </record>
+</odoo>

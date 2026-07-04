@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_project_form_smartflow" model="ir.ui.view">
+        <field name="name">project.project.form.smartflow</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="SmartFlow PM" invisible="not is_smartflow_project">
+                    <group>
+                        <field name="is_smartflow_project"/>
+                        <field name="smartflow_code"/>
+                        <field name="smartflow_pm_id"/>
+                        <field name="smartflow_sponsor_id"/>
+                        <field name="smartflow_phase_id"/>
+                    </group>
+                    <group>
+                        <field name="smartflow_start_date"/>
+                        <field name="smartflow_target_date"/>
+                        <field name="smartflow_expected_progress" widget="percentage"/>
+                        <field name="smartflow_real_progress" widget="percentage"/>
+                        <field name="smartflow_status" widget="badge" decoration-success="smartflow_status == 'green'" decoration-warning="smartflow_status == 'yellow'" decoration-danger="smartflow_status == 'red'"/>
+                    </group>
+                    <field name="smartflow_modules" placeholder="Contabilidad, Ventas, Inventario..."/>
+                    <field name="smartflow_objective"/>
+                    <field name="smartflow_observations"/>
+                    <button name="action_smartflow_new_report" type="object" string="Generar reporte semanal" class="btn-primary"/>
+                </group>
+                <notebook invisible="not is_smartflow_project">
+                    <page string="Reportes SmartFlow">
+                        <field name="smartflow_report_ids" context="{'default_project_id': id}">
+                            <tree>
+                                <field name="name"/>
+                                <field name="week_start"/>
+                                <field name="week_end"/>
+                                <field name="phase_id"/>
+                                <field name="expected_progress" widget="percentage"/>
+                                <field name="real_progress" widget="percentage"/>
+                                <field name="status" widget="badge" decoration-success="status == 'green'" decoration-warning="status == 'yellow'" decoration-danger="status == 'red'"/>
+                                <field name="state" widget="badge"/>
+                            </tree>
+                        </field>
+                    </page>
+                    <page string="Pendientes">
+                        <field name="smartflow_pending_ids" context="{'default_project_id': id}">
+                            <tree editable="bottom">
+                                <field name="name"/>
+                                <field name="owner_type"/>
+                                <field name="responsible_user_id"/>
+                                <field name="commitment_date"/>
+                                <field name="priority"/>
+                                <field name="state"/>
+                            </tree>
+                        </field>
+                    </page>
+                    <page string="Backlog">
+                        <field name="smartflow_backlog_ids" context="{'default_project_id': id}">
+                            <tree editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="name"/>
+                                <field name="module_name"/>
+                                <field name="moscow_priority"/>
+                                <field name="estimated_hours"/>
+                                <field name="sprint"/>
+                                <field name="responsible_id"/>
+                                <field name="state"/>
+                            </tree>
+                        </field>
+                    </page>
+                    <page string="Riesgos">
+                        <field name="smartflow_risk_ids" context="{'default_project_id': id}">
+                            <tree editable="bottom">
+                                <field name="name"/>
+                                <field name="probability"/>
+                                <field name="impact"/>
+                                <field name="score"/>
+                                <field name="owner_id"/>
+                                <field name="state"/>
+                            </tree>
+                        </field>
+                    </page>
+                    <page string="Reuniones">
+                        <field name="smartflow_meeting_ids" context="{'default_project_id': id}">
+                            <tree>
+                                <field name="name"/>
+                                <field name="meeting_date"/>
+                                <field name="state"/>
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_kanban_smartflow" model="ir.ui.view">
+        <field name="name">project.project.kanban.smartflow</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="inside">
+                <field name="smartflow_status"/>
+                <field name="smartflow_real_progress"/>
+                <field name="smartflow_expected_progress"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
